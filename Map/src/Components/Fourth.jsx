@@ -38,7 +38,7 @@ const Projects = () => {
         "Personalized professional portfolio to showcase technical skills and web development projects. Optimized web page loading time by 30%.",
       technologies: ["React.js", "Tailwind CSS", "HTML5", "CSS3"],
       image: portfolioImg,
-      liveLink: "#",
+      liveLink: "https://ayush-portfolio-12.vercel.app/",
       githubLink: "https://github.com/ayush-rajpalani/portfolio",
       featured: false,
     },
