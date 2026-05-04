@@ -55,17 +55,17 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="relative w-full py-32 bg-background overflow-hidden transition-colors duration-300">
+    <section id="experience" className="relative w-full py-32 bg-background overflow-hidden theme-transition">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="space-y-4 text-center md:text-left">
-            <h2 className="text-3xl md:text-6xl font-black tracking-tighter text-foreground">
+            <h2 className="text-3xl md:text-6xl font-black tracking-tighter text-foreground theme-transition">
               Career <br className="hidden md:block" />
               <span className="text-gradient">Timeline.</span>
             </h2>
             <div className="w-16 md:w-24 h-1 bg-blue-600 rounded-full mx-auto md:mx-0"></div>
           </div>
-          <p className="text-muted max-w-md font-bold uppercase tracking-widest text-[10px] md:text-xs leading-relaxed text-center md:text-left px-4">
+          <p className="text-muted max-w-md font-bold uppercase tracking-widest text-[10px] md:text-xs leading-relaxed text-center md:text-left px-4 theme-transition">
             Professional milestones and the journey of continuous growth in software engineering.
           </p>
         </div>
@@ -74,13 +74,12 @@ const Experience = () => {
           {experiences.map((exp, idx) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
               className="group relative"
             >
-              <div className="relative bg-card border border-border p-6 md:p-12 flex flex-col lg:flex-row gap-8 lg:gap-12 items-start rounded-3xl md:rounded-[2.5rem] hover:bg-background hover:shadow-2xl hover:shadow-blue-900/5 hover:border-blue-100/50 transition-all duration-500">
+              <div className="relative bg-card border border-border p-6 md:p-12 flex flex-col lg:flex-row gap-8 lg:gap-12 items-start rounded-3xl md:rounded-[2.5rem] hover:bg-background hover:shadow-2xl hover:shadow-blue-900/5 hover:border-blue-100/50 theme-transition duration-500">
                 
                 {/* Header Info */}
                 <div className="lg:w-1/3 space-y-4 md:space-y-6 w-full">
@@ -89,22 +88,22 @@ const Experience = () => {
                       <exp.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-xl md:text-2xl font-black text-foreground">{exp.title}</h3>
+                      <h3 className="text-xl md:text-2xl font-black text-foreground theme-transition">{exp.title}</h3>
                       <div className="flex flex-wrap items-center gap-2 mt-1">
                         {exp.companyLink ? (
-                          <a href={exp.companyLink} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 font-bold hover:underline flex items-center gap-1 text-sm">
+                          <a href={exp.companyLink} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 font-bold hover:underline flex items-center gap-1 text-sm theme-transition">
                             {exp.company} <ArrowUpRight className="w-3 h-3" />
                           </a>
                         ) : (
-                          <span className="text-blue-600 dark:text-blue-400 font-bold text-sm">{exp.company}</span>
+                          <span className="text-blue-600 dark:text-blue-400 font-bold text-sm theme-transition">{exp.company}</span>
                         )}
                         <span className="text-muted/30">•</span>
-                        <span className="text-muted font-bold text-[10px] uppercase tracking-widest">{exp.type}</span>
+                        <span className="text-muted font-bold text-[10px] uppercase tracking-widest theme-transition">{exp.type}</span>
                       </div>
                     </div>
                   </div>
                   
-                  <div className="flex flex-wrap gap-4 text-muted text-[10px] md:text-sm font-bold">
+                  <div className="flex flex-wrap gap-4 text-muted text-[10px] md:text-sm font-bold theme-transition">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-3 h-3 md:w-4 md:h-4" />
                       <span>{exp.period}</span>
@@ -120,7 +119,7 @@ const Experience = () => {
                 <div className="lg:w-2/3 space-y-6 md:y-8">
                   <ul className="space-y-3 md:space-y-4">
                     {exp.description.map((point, i) => (
-                      <li key={i} className="flex gap-3 text-muted text-sm md:text-lg leading-relaxed font-medium">
+                      <li key={i} className="flex gap-3 text-muted text-sm md:text-lg leading-relaxed font-medium theme-transition">
                         <span className="text-blue-600 dark:text-blue-400 font-black mt-1.5 flex-shrink-0">•</span>
                         {point}
                       </li>
@@ -129,7 +128,7 @@ const Experience = () => {
                   
                   <div className="flex flex-wrap gap-2 md:gap-3">
                     {exp.tech.map((t, i) => (
-                      <span key={i} className="px-3 md:px-5 py-1.5 md:py-2 bg-background border border-border rounded-lg md:rounded-xl text-[8px] md:text-xs font-black text-muted uppercase tracking-widest group-hover:border-blue-200/50 transition-all">
+                      <span key={i} className="px-3 md:px-5 py-1.5 md:py-2 bg-background border border-border rounded-lg md:rounded-xl text-[8px] md:text-xs font-black text-muted uppercase tracking-widest group-hover:border-blue-200/50 theme-transition">
                         {t}
                       </span>
                     ))}

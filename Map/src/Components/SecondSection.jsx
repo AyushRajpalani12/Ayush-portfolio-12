@@ -35,37 +35,34 @@ const About = () => {
   ];
 
   return (
-    <section
-      id="about"
-      className="relative w-full py-32 bg-background text-foreground overflow-hidden transition-colors duration-300"
-    >
+    <section id="about" className="relative w-full py-24 md:py-32 bg-background overflow-hidden theme-transition">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-          {/* Left Side - Content */}
+        <div className="grid lg:grid-cols-2 gap-16 md:gap-24 items-start">
+          {/* Left Side: Content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="space-y-12"
+            className="space-y-8 md:space-y-12"
           >
             <div className="space-y-4">
-              <h2 className="text-3xl md:text-6xl font-black tracking-tighter text-foreground text-center lg:text-left">
+              <h2 className="text-3xl md:text-6xl font-black tracking-tighter text-foreground text-center lg:text-left theme-transition">
                 Crafting <br className="hidden lg:block" />
                 <span className="text-gradient">Digital Stories.</span>
               </h2>
               <div className="w-16 md:w-24 h-1 bg-blue-600 rounded-full mx-auto lg:mx-0"></div>
             </div>
 
-            <div className="space-y-6 text-muted text-base md:text-xl leading-relaxed font-medium text-center lg:text-left px-4 lg:px-0">
+            <div className="space-y-6 text-muted text-base md:text-xl leading-relaxed font-medium text-center lg:text-left px-4 lg:px-0 theme-transition">
               <p>
-                I am a dedicated <span className="text-foreground font-black">Full-Stack Architect</span> specializing 
+                I am a dedicated <span className="text-foreground font-black theme-transition">Full-Stack Architect</span> specializing 
                 in the MERN ecosystem. My approach combines technical precision with 
                 creative problem-solving to deliver products that don't just work, but excel.
               </p>
               <p>
                 With a background in Computer Science, I bridge the gap between complex 
                 backend requirements and intuitive frontend experiences, ensuring 
-                every project is <span className="text-foreground font-black">scalable</span> and user-centric.
+                every project is <span className="text-foreground font-black theme-transition">scalable</span> and user-centric.
               </p>
             </div>
 
@@ -73,14 +70,13 @@ const About = () => {
               {skills.map((skill, idx) => (
                 <motion.div
                   key={idx}
-                  whileHover={{ y: -5 }}
-                  className="p-5 md:p-6 bg-card border border-border rounded-2xl md:rounded-3xl group hover:border-blue-600/30 hover:bg-background hover:shadow-xl hover:shadow-blue-900/5 transition-all cursor-default"
+                  className="p-5 md:p-6 bg-card border border-border rounded-2xl md:rounded-3xl group hover:border-blue-600/30 hover:bg-background hover:shadow-xl hover:shadow-blue-900/5 theme-transition cursor-default"
                 >
                   <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl ${skill.bg} dark:bg-opacity-10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                     <skill.icon className={`w-5 h-5 md:w-6 md:h-6 ${skill.color}`} />
                   </div>
-                  <h4 className="text-base md:text-lg font-black mb-1">{skill.name}</h4>
-                  <p className="text-[10px] md:text-sm text-muted font-bold uppercase tracking-wider">{skill.desc}</p>
+                  <h4 className="text-base md:text-lg font-black mb-1 theme-transition">{skill.name}</h4>
+                  <p className="text-[10px] md:text-sm text-muted font-bold uppercase tracking-wider theme-transition">{skill.desc}</p>
                 </motion.div>
               ))}
             </div>

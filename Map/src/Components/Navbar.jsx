@@ -60,21 +60,21 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+      className={`fixed top-0 w-full z-50 theme-transition ${
         scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border py-4 shadow-sm"
+          ? "bg-background/90 md:backdrop-blur-xl border-b border-border py-4 shadow-sm"
           : "bg-transparent py-6"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 md:px-12 lg:px-20 flex items-center justify-between">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           className="relative group cursor-pointer"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           <div className="relative">
-            <div className="w-10 h-10 md:w-12 md:h-12 bg-blue-600 rounded-xl md:rounded-2xl flex items-center justify-center text-white font-black text-xl md:text-2xl shadow-xl shadow-blue-600/30 group-hover:rotate-12 transition-all duration-500">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-blue-600 rounded-xl md:rounded-2xl flex items-center justify-center text-white font-black text-xl md:text-2xl shadow-xl shadow-blue-600/30">
               A
             </div>
             <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 md:w-4 md:h-4 bg-green-500 border-2 border-background rounded-full"></div>
@@ -87,14 +87,14 @@ const Navbar = () => {
               <motion.a
                 key={link.name}
                 href={link.href}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: idx * 0.05 }}
                 onClick={(e) => {
                   e.preventDefault();
                   handleClick(link.href);
                 }}
-                className="text-[10px] lg:text-xs font-black uppercase tracking-[0.2em] hover:text-blue-600 transition-all relative group"
+                className="text-[10px] lg:text-xs font-black uppercase tracking-[0.2em] hover:text-blue-600 theme-transition relative group"
               >
                 {link.name}
               </motion.a>
@@ -105,12 +105,12 @@ const Navbar = () => {
             {/* Active Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="relative w-14 lg:w-16 h-8 bg-card border border-border rounded-full flex items-center p-1 transition-all duration-500 hover:border-blue-500 group overflow-hidden"
+              className="relative w-14 lg:w-16 h-8 bg-card border border-border rounded-full flex items-center p-1 hover:border-blue-500 group overflow-hidden theme-transition"
               aria-label="Toggle Theme"
             >
               <motion.div
                 animate={{ x: isDark ? (window.innerWidth >= 1024 ? 32 : 24) : 0 }}
-                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                transition={{ type: "tween", duration: 0.2 }}
                 className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg relative z-10"
               >
                 {isDark ? <Moon size={14} /> : <Sun size={14} />}
@@ -121,17 +121,17 @@ const Navbar = () => {
               href="https://www.buymeacoffee.com/ayushrajpalani"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 lg:px-6 py-2.5 lg:py-3 bg-[#FFDD00] text-black rounded-xl lg:rounded-2xl font-black text-[10px] lg:text-xs uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-yellow-200/50 dark:shadow-none group"
+              className="flex items-center gap-2 px-4 lg:px-6 py-2.5 lg:py-3 bg-[#FFDD00] text-black rounded-xl lg:rounded-2xl font-black text-[10px] lg:text-xs uppercase tracking-widest hover:scale-[1.02] active:scale-95 theme-transition shadow-lg shadow-yellow-200/50 dark:shadow-none group"
             >
               <Coffee size={16} className="group-hover:rotate-12 transition-transform" />
               <span className="hidden lg:inline">Support</span>
             </a>
 
             <motion.button
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               onClick={() => handleClick("#contact")}
-              className="group px-6 lg:px-8 py-2.5 lg:py-3 bg-foreground text-background rounded-full font-black text-[10px] lg:text-xs uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all flex items-center gap-2 shadow-xl shadow-foreground/10"
+              className="group px-6 lg:px-8 py-2.5 lg:py-3 bg-foreground text-background rounded-full font-black text-[10px] lg:text-xs uppercase tracking-widest hover:bg-blue-600 hover:text-white theme-transition flex items-center gap-2 shadow-xl shadow-foreground/10"
             >
               <span>Talk</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -142,11 +142,11 @@ const Navbar = () => {
         <div className="flex md:hidden items-center gap-2">
           <button
             onClick={toggleTheme}
-            className="relative w-12 h-7 bg-card border border-border rounded-full flex items-center p-1 transition-all duration-500 overflow-hidden"
+            className="relative w-12 h-7 bg-card border border-border rounded-full flex items-center p-1 overflow-hidden theme-transition"
           >
             <motion.div
               animate={{ x: isDark ? 20 : 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              transition={{ type: "tween", duration: 0.2 }}
               className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg relative z-10"
             >
               {isDark ? <Moon size={10} /> : <Sun size={10} />}
@@ -154,7 +154,7 @@ const Navbar = () => {
           </button>
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="text-foreground p-2.5 bg-card rounded-xl hover:bg-border transition-all border border-border"
+            className="text-foreground p-2.5 bg-card rounded-xl hover:bg-border theme-transition border border-border"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>

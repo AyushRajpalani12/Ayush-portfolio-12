@@ -58,15 +58,15 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="relative w-full py-24 bg-background text-foreground overflow-hidden transition-colors duration-300"
+      className="relative w-full py-24 bg-background text-foreground overflow-hidden theme-transition"
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center mb-12 md:mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-black mb-4 tracking-tighter"
+            className="text-3xl md:text-5xl font-black mb-4 tracking-tighter theme-transition"
           >
             My <span className="text-gradient">Projects</span>
           </motion.h2>
@@ -82,13 +82,13 @@ const Projects = () => {
           {projects.map((project, idx) => (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="group relative bg-card border border-border rounded-2xl md:rounded-3xl overflow-hidden hover:border-blue-500/50 transition-all duration-500"
+              transition={{ delay: idx * 0.05 }}
+              className="group relative bg-card border border-border rounded-2xl md:rounded-3xl overflow-hidden hover:border-blue-500/50 theme-transition duration-500"
             >
-              <div className="aspect-video overflow-hidden bg-background p-3 md:p-4 relative">
+              <div className="aspect-video overflow-hidden bg-background p-3 md:p-4 relative theme-transition">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -100,7 +100,7 @@ const Projects = () => {
               <div className="p-6 md:p-8">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   {project.featured && (
-                    <span className="flex items-center gap-1 px-2 md:px-3 py-1 bg-yellow-500/10 text-yellow-600 dark:text-yellow-500 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-wider border border-yellow-500/20">
+                    <span className="flex items-center gap-1 px-2 md:px-3 py-1 bg-yellow-500/10 text-yellow-600 dark:text-yellow-500 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-wider border border-yellow-500/20 theme-transition">
                       <Star className="w-2.5 h-2.5 md:w-3 md:h-3 fill-current" />
                       Featured
                     </span>
@@ -109,15 +109,15 @@ const Projects = () => {
                     {project.technologies.slice(0, 3).map((tech, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 bg-background border border-border text-muted rounded-md text-[8px] md:text-[10px] font-bold uppercase tracking-widest"
+                        className="px-2 py-0.5 bg-background border border-border text-muted rounded-md text-[8px] md:text-[10px] font-bold uppercase tracking-widest theme-transition"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
                 </div>
-                <h3 className="text-xl md:text-2xl font-black mb-2 md:mb-3 text-foreground group-hover:text-blue-600 transition-colors">{project.title}</h3>
-                <p className="text-muted text-xs md:text-sm mb-6 leading-relaxed line-clamp-2 font-medium">
+                <h3 className="text-xl md:text-2xl font-black mb-2 md:mb-3 text-foreground group-hover:text-blue-600 theme-transition">{project.title}</h3>
+                <p className="text-muted text-xs md:text-sm mb-6 leading-relaxed line-clamp-2 font-medium theme-transition">
                   {project.description}
                 </p>
                 <div className="flex gap-3 md:gap-4">
@@ -134,7 +134,7 @@ const Projects = () => {
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-4 md:px-5 py-2.5 md:py-3 bg-card hover:bg-background border border-border rounded-xl font-black text-xs transition-all"
+                    className="flex items-center justify-center gap-2 px-4 md:px-5 py-2.5 md:py-3 bg-card hover:bg-background border border-border rounded-xl font-black text-xs theme-transition"
                   >
                     <Code2 className="w-3.5 h-3.5 md:w-4 md:h-4" />
                   </a>

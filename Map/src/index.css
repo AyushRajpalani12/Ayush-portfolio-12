@@ -28,7 +28,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  /* Faster, more efficient transition for theme switching */
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 }
 
 @layer base {
@@ -64,6 +65,16 @@ body {
       linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     opacity: 0.4;
   }
+}
+
+/* Remove universal transitions that cause lag on theme switch */
+* {
+  @apply transition-none;
+}
+
+/* Specific fast transitions for themeable properties only */
+.theme-transition {
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, opacity 0.2s ease-in-out;
 }
 
 /* Custom scrollbar */
