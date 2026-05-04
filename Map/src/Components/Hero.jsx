@@ -111,22 +111,23 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="lg:col-span-5 flex justify-center lg:justify-end"
         >
           <div className="relative group">
-            <div className="absolute -inset-10 bg-blue-500/10 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div className="absolute -inset-10 bg-blue-500/10 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity hidden md:block"></div>
             
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] rounded-3xl p-2 bg-card border border-border overflow-hidden shadow-2xl transition-all duration-700">
+            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] rounded-3xl p-2 bg-card border border-border overflow-hidden shadow-2xl transition-all duration-500">
               <img
                 src={profileImg}
                 alt="Ayush Rajpalani"
-                className="w-full h-full object-cover rounded-2xl transition-all duration-700"
+                loading="eager"
+                className="w-full h-full object-cover rounded-2xl transition-all duration-500"
               />
               
               {/* Floating Badge */}
               <motion.div
-                animate={{ y: [0, -10, 0] }}
+                animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -bottom-4 -right-4 bg-card border border-border p-4 md:p-6 shadow-2xl rounded-2xl"
               >
